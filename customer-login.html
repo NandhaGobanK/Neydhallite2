@@ -1,0 +1,1479 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#431067" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Customer Sign In &amp; Register — Neydhal Clothing</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ivory: '#FAF7FC',
+              'ivory-warm': '#FDFBF7',
+              sand: '#F3ECF8',
+              stonewarm: '#E2D6EC',
+              champagne: {
+                DEFAULT: '#FAF4E8',
+                soft: '#F6EBD8',
+                border: '#E6D3B3',
+              },
+              rosewood: { DEFAULT: '#431067', dark: '#2F094B', light: '#5D1B8C' },
+              gold: { DEFAULT: '#B8863B', soft: '#E3C17D', deep: '#8F621E', muted: '#FAF4E8' },
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', 'Georgia', 'serif'],
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #FAF7FC;
+        color: #1B1224;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .font-display {
+        font-family: 'Playfair Display', Georgia, serif;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col selection:bg-[#431067] selection:text-white">
+    <header class="sticky top-0 z-40 bg-[#431067]/95 backdrop-blur-md border-b border-[#5D1B8C] text-white">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-6">
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-2 sm:gap-2.5 font-display text-base sm:text-2xl font-semibold tracking-tight text-white whitespace-nowrap min-w-0 p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-soft rounded"
+        >
+          <img
+            src="/assets/aistudio/Polished_Gold_Celtic_Knot_Emblem__1__f63ff82e.png"
+            alt="Neydhal Clothing logo"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white p-1 object-contain shrink-0 ring-1 ring-gold-soft/80 shadow-sm"
+          />
+          <span class="truncate">Neydhal Clothing</span>
+        </a>
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            href="index.html"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#561883] hover:bg-[#67219A] rounded-lg border border-gold-soft/40 shadow-sm transition-colors whitespace-nowrap"
+          >
+            <i class="fa-solid fa-arrow-left text-gold-soft text-[11px]" aria-hidden="true"></i>
+            <span>Storefront</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
+      <div class="w-full max-w-md bg-white border border-stonewarm rounded-2xl shadow-xl overflow-hidden">
+        <div class="px-6 py-5 bg-[#431067] text-white">
+          <p class="text-[11px] uppercase tracking-[0.16em] text-gold-soft font-semibold">Neydhal Clothing</p>
+          <h1 class="font-display text-2xl font-semibold mt-0.5">Customer Account</h1>
+          <p class="text-xs text-ivory/80 mt-1">Sign in or register for My Account and faster WhatsApp &amp; UPI checkout.</p>
+        </div>
+
+        <!-- Tabs: Sign In | Register -->
+        <div class="grid grid-cols-2 border-b border-stonewarm bg-sand/50">
+          <button
+            id="tab-btn-signin"
+            type="button"
+            class="py-3 text-xs sm:text-sm font-semibold border-b-2 border-[#431067] text-[#431067] bg-white transition-colors cursor-pointer"
+          >
+            Sign In
+          </button>
+          <button
+            id="tab-btn-register"
+            type="button"
+            class="py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-stone-600 hover:text-[#431067] transition-colors cursor-pointer"
+          >
+            Register
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4">
+          <div
+            id="checkout-signin-context-banner"
+            class="hidden rounded-xl border border-[#431067]/25 bg-sand/70 px-3.5 py-2.5 text-xs text-[#2F094B] flex items-start gap-2.5"
+          >
+            <i class="fa-solid fa-bag-shopping text-[#431067] mt-0.5 shrink-0" aria-hidden="true"></i>
+            <span id="checkout-signin-context-text" class="leading-relaxed font-medium"></span>
+          </div>
+          <p id="auth-error-msg" class="hidden text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3.5 py-2.5"></p>
+          <p id="auth-info-msg" class="hidden text-xs font-medium text-[#431067] bg-sand border border-stonewarm rounded-lg px-3.5 py-2.5"></p>
+
+          <!-- SIGN IN PANEL -->
+          <section id="panel-signin" class="space-y-4">
+
+            <button
+              id="google-signin-btn"
+              type="button"
+              class="w-full py-2.5 px-4 text-sm font-semibold text-stone-800 bg-white hover:bg-sand/60 border border-stonewarm rounded-lg shadow-sm flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+              </svg>
+              <span>Sign in with Google</span>
+            </button>
+
+            <p class="text-center text-xs text-stone-600 pt-1">
+              New to Neydhal Clothing?
+              <button id="switch-to-register-link" type="button" class="font-semibold text-[#431067] hover:underline underline-offset-2 cursor-pointer">
+                Create an account
+              </button>
+            </p>
+          </section>
+
+          <!-- REGISTER PANEL -->
+          <section id="panel-register" class="hidden space-y-4">
+            <!-- Verified Google Banner (when Sign up with Google or unregistered Google Sign-In completed) -->
+            <div id="reg-google-verified-card" class="hidden rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img id="reg-google-avatar" src="" alt="" class="hidden w-8 h-8 rounded-full border border-emerald-300 object-cover shrink-0" />
+                <div class="min-w-0">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Google Account Verified</p>
+                  <p id="reg-google-email-label" class="text-xs font-medium text-stone-800 truncate"></p>
+                </div>
+              </div>
+              <button id="reg-google-clear-btn" type="button" class="text-[11px] font-semibold text-stone-600 hover:text-rose-700 underline shrink-0 cursor-pointer">
+                Change
+              </button>
+            </div>
+
+            <!-- Phone Ownership Verification Prompt (when phone_number matches another account without Google match) -->
+            <div id="phone-owner-verify-box" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-3.5 space-y-3">
+              <div class="flex items-start gap-2.5">
+                <i class="fa-solid fa-shield-halved text-amber-700 text-sm mt-0.5 shrink-0" aria-hidden="true"></i>
+                <div class="min-w-0 space-y-1">
+                  <p class="text-xs font-bold text-amber-900">Verify Account Ownership Automatically</p>
+                  <p id="phone-owner-verify-msg" class="text-xs leading-relaxed text-amber-900/90"></p>
+                </div>
+              </div>
+
+              <p id="owner-verify-inline-error" class="hidden text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+
+              <!-- Automated Option 1: 6-Digit Recovery PIN -->
+              <div id="owner-verify-pin-section" class="hidden rounded-lg border border-amber-200 bg-white/90 p-3 space-y-2">
+                <p class="text-xs font-semibold text-stone-800">Option 1: Enter your 6-digit Account Recovery PIN</p>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input
+                    id="owner-recovery-pin-input"
+                    type="password"
+                    inputmode="numeric"
+                    maxlength="6"
+                    autocomplete="off"
+                    placeholder="6-digit Recovery PIN"
+                    class="flex-1 px-3 py-2 text-xs sm:text-sm tracking-[0.2em] font-mono tabular-nums bg-ivory border border-stonewarm rounded-lg focus:outline-none focus:ring-2 focus:ring-[#431067]/30 focus:border-[#431067]"
+                  />
+                  <button
+                    id="owner-verify-pin-btn"
+                    type="button"
+                    class="px-3.5 py-2 text-xs font-semibold text-white bg-[#431067] hover:bg-[#2F094B] rounded-lg shadow-sm transition-colors whitespace-nowrap cursor-pointer disabled:opacity-50"
+                  >
+                    Verify PIN &amp; Continue
+                  </button>
+                </div>
+              </div>
+
+              <!-- Automated Option 2: Past Order Number + Delivery Pincode -->
+              <div id="owner-verify-order-section" class="hidden rounded-lg border border-amber-200 bg-white/90 p-3 space-y-2">
+                <p class="text-xs font-semibold text-stone-800">Verify with a Past Order (if your old Google account was deleted)</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input
+                    id="owner-order-number-input"
+                    type="text"
+                    maxlength="40"
+                    placeholder="Order Number (e.g. NC-1001)"
+                    class="px-3 py-2 text-xs sm:text-sm uppercase bg-ivory border border-stonewarm rounded-lg focus:outline-none focus:ring-2 focus:ring-[#431067]/30 focus:border-[#431067]"
+                  />
+                  <input
+                    id="owner-order-pincode-input"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="6"
+                    placeholder="6-digit Delivery Pincode"
+                    class="px-3 py-2 text-xs sm:text-sm tabular-nums font-mono bg-ivory border border-stonewarm rounded-lg focus:outline-none focus:ring-2 focus:ring-[#431067]/30 focus:border-[#431067]"
+                  />
+                </div>
+                <button
+                  id="owner-verify-order-btn"
+                  type="button"
+                  class="w-full sm:w-auto px-3.5 py-2 text-xs font-semibold text-white bg-[#431067] hover:bg-[#2F094B] rounded-lg shadow-sm transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  Verify Order &amp; Continue
+                </button>
+              </div>
+
+              <div class="flex flex-col sm:flex-row flex-wrap gap-2 pt-0.5">
+                <button
+                  id="verify-phone-owner-btn"
+                  type="button"
+                  class="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#431067] bg-white hover:bg-sand border border-[#431067]/30 rounded-lg shadow-sm transition-colors cursor-pointer"
+                >
+                  <i class="fa-brands fa-google text-[11px]" aria-hidden="true"></i>
+                  <span>Verify Previous Google Account</span>
+                </button>
+                <button
+                  id="phone-owner-signin-btn"
+                  type="button"
+                  class="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#431067] bg-white hover:bg-sand border border-stonewarm rounded-lg transition-colors cursor-pointer"
+                >
+                  <span>Sign In Instead</span>
+                </button>
+                <button
+                  id="phone-owner-change-num-btn"
+                  type="button"
+                  class="inline-flex items-center justify-center px-3 py-2 text-xs font-semibold text-stone-700 bg-white hover:bg-stone-100 border border-stonewarm rounded-lg transition-colors cursor-pointer"
+                >
+                  Use Different Number
+                </button>
+              </div>
+            </div>
+
+            <div class="relative flex items-center">
+              <div class="flex-grow border-t border-stonewarm"></div>
+              <span class="shrink mx-3 text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Registration Details</span>
+              <div class="flex-grow border-t border-stonewarm"></div>
+            </div>
+
+            <form id="customer-register-form" class="space-y-3.5">
+              <div>
+                <label for="reg-full-name" class="block text-xs font-semibold text-stone-800 mb-1">Full Name *</label>
+                <input
+                  id="reg-full-name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="Enter your full name"
+                  class="w-full px-3.5 py-2.5 text-sm bg-ivory border border-stonewarm rounded-lg focus:outline-none focus:ring-2 focus:ring-[#431067]/30 focus:border-[#431067]"
+                />
+              </div>
+
+              <div>
+                <label for="reg-whatsapp-number" class="block text-xs font-semibold text-stone-800 mb-1">Mobile / WhatsApp Number *</label>
+                <input
+                  id="reg-whatsapp-number"
+                  type="tel"
+                  required
+                  inputmode="tel"
+                  placeholder="10-digit mobile / WhatsApp number"
+                  class="w-full px-3.5 py-2.5 text-sm tabular-nums bg-ivory border border-stonewarm rounded-lg focus:outline-none focus:ring-2 focus:ring-[#431067]/30 focus:border-[#431067]"
+                />
+              </div>
+
+              <div>
+                <label for="reg-upi-number" class="block text-xs font-semibold text-stone-800 mb-1">UPI Number / UPI ID *</label>
+                <input
+                  id="reg-upi-number"
+                  type="text"
+                  required
+                  placeholder="10-digit UPI number or name@upi"
+                  class="w-full px-3.5 py-2.5 text-sm bg-ivory border border-stonewarm rounded-lg focus:outline-none focus:ring-2 focus:ring-[#431067]/30 focus:border-[#431067]"
+                />
+              </div>
+
+              <div class="rounded-xl border border-stonewarm bg-sand/50 p-3">
+                <label class="flex items-start gap-2.5 text-xs text-stone-800 cursor-pointer select-none">
+                  <input
+                    id="reg-same-upi"
+                    type="checkbox"
+                    class="mt-0.5 w-4 h-4 rounded border-stonewarm text-[#431067] focus:ring-[#431067]"
+                  />
+                  <span>UPI number is the same as my Mobile / WhatsApp number</span>
+                </label>
+              </div>
+
+              <div>
+                <label for="reg-recovery-pin" class="block text-xs font-semibold text-stone-800 mb-1">6-Digit Account Recovery PIN *</label>
+                <div class="relative">
+                  <input
+                    id="reg-recovery-pin"
+                    type="password"
+                    inputmode="numeric"
+                    maxlength="6"
+                    required
+                    autocomplete="new-password"
+                    placeholder="Enter 6-digit numeric PIN"
+                    class="w-full px-3.5 py-2.5 pr-14 text-sm tracking-[0.2em] font-mono tabular-nums bg-ivory border border-stonewarm rounded-lg focus:outline-none focus:ring-2 focus:ring-[#431067]/30 focus:border-[#431067]"
+                  />
+                  <button
+                    id="reg-recovery-pin-toggle"
+                    type="button"
+                    class="absolute inset-y-0 right-2.5 my-auto px-2 py-1 text-[11px] font-semibold text-[#431067] hover:underline cursor-pointer"
+                  >
+                    Show
+                  </button>
+                </div>
+                <p class="text-[11px] text-stone-500 mt-1">
+                  Used only to recover your account automatically if your Google account is ever deleted.
+                </p>
+              </div>
+
+              <button
+                id="google-signup-btn"
+                type="submit"
+                disabled
+                aria-disabled="true"
+                class="w-full py-2.5 px-4 text-sm font-semibold text-stone-800 bg-white hover:bg-sand/60 border border-stonewarm rounded-lg shadow-sm flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                  <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                </svg>
+                <span id="google-signup-btn-label">Sign up with Google</span>
+              </button>
+              <p id="reg-google-gate-hint" class="text-[11px] text-stone-500 text-center">
+                Fill in your Full Name, Mobile Number, UPI Number, and 6-digit Recovery PIN above to enable Google Sign-Up.
+              </p>
+            </form>
+
+            <p class="text-center text-xs text-stone-600 pt-1">
+              Already registered?
+              <button id="switch-to-signin-link" type="button" class="font-semibold text-[#431067] hover:underline underline-offset-2 cursor-pointer">
+                Sign In
+              </button>
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Account Rebinding Confirmation Modal -->
+    <div
+      id="rebind-confirm-modal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="rebind-modal-title"
+    >
+      <div id="rebind-confirm-backdrop" class="fixed inset-0 bg-stone-950/65 backdrop-blur-[2px]"></div>
+      <div class="relative z-10 w-full max-w-md bg-white border border-stonewarm rounded-2xl shadow-2xl overflow-hidden">
+        <div class="px-5 py-4 bg-[#431067] text-white flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-[#E6C77A] font-semibold">Neydhal Clothing · Account Match</p>
+            <h2 id="rebind-modal-title" class="font-display text-lg sm:text-xl font-semibold">Existing Account Found</h2>
+          </div>
+          <button
+            id="rebind-modal-close"
+            type="button"
+            aria-label="Close confirmation dialog"
+            class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <p id="rebind-conflict-summary" class="text-xs font-medium text-stone-700 bg-sand/70 border border-stonewarm rounded-lg px-3 py-2"></p>
+
+          <div class="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-xs sm:text-[13px] leading-relaxed font-semibold text-rose-800">
+            If you choose to go with the below data your old data will be mapped to the new data and your old data will be permanently deleted.
+          </div>
+
+          <div class="rounded-xl border border-stonewarm bg-ivory p-3.5 space-y-2.5">
+            <p class="text-[11px] uppercase tracking-[0.12em] font-semibold text-stone-500">New Registration Data Preview</p>
+            <div class="flex items-center gap-2.5 pb-2 border-b border-stonewarm/70">
+              <img id="rebind-preview-avatar" src="" alt="" class="hidden w-8 h-8 rounded-full object-cover border border-stonewarm shrink-0" />
+              <div class="min-w-0">
+                <p class="text-[11px] text-stone-500 font-medium">Google Account</p>
+                <p id="rebind-preview-email" class="text-xs sm:text-sm font-semibold text-stone-900 truncate"></p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 gap-2 text-xs">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-stone-500 font-medium">Full Name</span>
+                <span id="rebind-preview-name" class="font-semibold text-stone-900 text-right"></span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-stone-500 font-medium">Mobile / WhatsApp</span>
+                <span id="rebind-preview-whatsapp" class="font-semibold text-stone-900 tabular-nums text-right"></span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-stone-500 font-medium">UPI Number / ID</span>
+                <span id="rebind-preview-upi" class="font-semibold text-stone-900 text-right"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-1">
+            <button
+              id="rebind-cancel-btn"
+              type="button"
+              class="w-full sm:w-auto px-4 py-2.5 text-xs sm:text-sm font-semibold text-stone-700 bg-white hover:bg-sand border border-stonewarm rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+            >
+              Cancel
+            </button>
+            <button
+              id="rebind-confirm-btn"
+              type="button"
+              class="w-full sm:w-auto px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#431067] hover:bg-[#2F094B] rounded-lg shadow-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Continue with New Data
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        const state = {
+          activeTab: 'signin',
+          pendingGoogle: null,
+          pendingRebind: null,
+          ownerVerifyToken: '',
+          googleConfigured: true,
+          isSubmitting: false,
+          isRebinding: false,
+        };
+
+        const els = {
+          tabSignIn: document.getElementById('tab-btn-signin'),
+          tabRegister: document.getElementById('tab-btn-register'),
+          panelSignIn: document.getElementById('panel-signin'),
+          panelRegister: document.getElementById('panel-register'),
+          checkoutContextBanner: document.getElementById('checkout-signin-context-banner'),
+          checkoutContextText: document.getElementById('checkout-signin-context-text'),
+          errorMsg: document.getElementById('auth-error-msg'),
+          infoMsg: document.getElementById('auth-info-msg'),
+          phoneOwnerVerifyBox: document.getElementById('phone-owner-verify-box'),
+          phoneOwnerVerifyMsg: document.getElementById('phone-owner-verify-msg'),
+          ownerVerifyInlineError: document.getElementById('owner-verify-inline-error'),
+          ownerVerifyPinSection: document.getElementById('owner-verify-pin-section'),
+          ownerRecoveryPinInput: document.getElementById('owner-recovery-pin-input'),
+          ownerVerifyPinBtn: document.getElementById('owner-verify-pin-btn'),
+          ownerVerifyOrderSection: document.getElementById('owner-verify-order-section'),
+          ownerOrderNumberInput: document.getElementById('owner-order-number-input'),
+          ownerOrderPincodeInput: document.getElementById('owner-order-pincode-input'),
+          ownerVerifyOrderBtn: document.getElementById('owner-verify-order-btn'),
+          verifyPhoneOwnerBtn: document.getElementById('verify-phone-owner-btn'),
+          phoneOwnerSigninBtn: document.getElementById('phone-owner-signin-btn'),
+          phoneOwnerChangeNumBtn: document.getElementById('phone-owner-change-num-btn'),
+          googleSigninBtn: document.getElementById('google-signin-btn'),
+          googleSignupBtn: document.getElementById('google-signup-btn'),
+          googleSignupBtnLabel: document.getElementById('google-signup-btn-label'),
+          regGoogleGateHint: document.getElementById('reg-google-gate-hint'),
+          switchToRegisterLink: document.getElementById('switch-to-register-link'),
+          switchToSigninLink: document.getElementById('switch-to-signin-link'),
+          regGoogleCard: document.getElementById('reg-google-verified-card'),
+          regGoogleAvatar: document.getElementById('reg-google-avatar'),
+          regGoogleEmailLabel: document.getElementById('reg-google-email-label'),
+          regGoogleClearBtn: document.getElementById('reg-google-clear-btn'),
+          registerForm: document.getElementById('customer-register-form'),
+          regFullName: document.getElementById('reg-full-name'),
+          regWhatsapp: document.getElementById('reg-whatsapp-number'),
+          regUpi: document.getElementById('reg-upi-number'),
+          regSameUpi: document.getElementById('reg-same-upi'),
+          regRecoveryPin: document.getElementById('reg-recovery-pin'),
+          regRecoveryPinToggle: document.getElementById('reg-recovery-pin-toggle'),
+          rebindModal: document.getElementById('rebind-confirm-modal'),
+          rebindBackdrop: document.getElementById('rebind-confirm-backdrop'),
+          rebindCloseBtn: document.getElementById('rebind-modal-close'),
+          rebindConflictSummary: document.getElementById('rebind-conflict-summary'),
+          rebindPreviewAvatar: document.getElementById('rebind-preview-avatar'),
+          rebindPreviewEmail: document.getElementById('rebind-preview-email'),
+          rebindPreviewName: document.getElementById('rebind-preview-name'),
+          rebindPreviewWhatsapp: document.getElementById('rebind-preview-whatsapp'),
+          rebindPreviewUpi: document.getElementById('rebind-preview-upi'),
+          rebindCancelBtn: document.getElementById('rebind-cancel-btn'),
+          rebindConfirmBtn: document.getElementById('rebind-confirm-btn'),
+        };
+
+        function hidePhoneOwnerVerifyBox() {
+          if (els.phoneOwnerVerifyBox) {
+            els.phoneOwnerVerifyBox.classList.add('hidden');
+          }
+          if (els.phoneOwnerVerifyMsg) {
+            els.phoneOwnerVerifyMsg.textContent = '';
+          }
+          if (els.ownerVerifyInlineError) {
+            els.ownerVerifyInlineError.textContent = '';
+            els.ownerVerifyInlineError.classList.add('hidden');
+          }
+          if (els.ownerRecoveryPinInput) els.ownerRecoveryPinInput.value = '';
+          if (els.ownerOrderNumberInput) els.ownerOrderNumberInput.value = '';
+          if (els.ownerOrderPincodeInput) els.ownerOrderPincodeInput.value = '';
+        }
+
+        function showOwnerInlineError(msg) {
+          if (!els.ownerVerifyInlineError) return;
+          els.ownerVerifyInlineError.textContent = msg;
+          els.ownerVerifyInlineError.classList.remove('hidden');
+        }
+
+        function showPhoneOwnerVerifyBox(data) {
+          if (!els.phoneOwnerVerifyBox || !els.phoneOwnerVerifyMsg) return;
+          els.errorMsg.classList.add('hidden');
+          els.infoMsg.classList.add('hidden');
+          if (els.ownerVerifyInlineError) {
+            els.ownerVerifyInlineError.textContent = '';
+            els.ownerVerifyInlineError.classList.add('hidden');
+          }
+          els.phoneOwnerVerifyMsg.textContent =
+            (data && data.error) ||
+            'This mobile number is already registered with another account. Verify ownership automatically below, or use a different mobile number.';
+          if (els.ownerVerifyPinSection) {
+            els.ownerVerifyPinSection.classList.toggle('hidden', !(data && data.canVerifyWithRecoveryPin));
+          }
+          if (els.ownerVerifyOrderSection) {
+            els.ownerVerifyOrderSection.classList.toggle('hidden', !(data && data.canVerifyWithOrderDetails));
+          }
+          if (els.verifyPhoneOwnerBtn) {
+            els.verifyPhoneOwnerBtn.classList.toggle(
+              'hidden',
+              !(data && data.requiresExistingGoogleVerification)
+            );
+          }
+          els.phoneOwnerVerifyBox.classList.remove('hidden');
+          if (data && data.canVerifyWithRecoveryPin && els.ownerRecoveryPinInput) {
+            els.ownerRecoveryPinInput.focus();
+          } else if (data && data.canVerifyWithOrderDetails && els.ownerOrderNumberInput) {
+            els.ownerOrderNumberInput.focus();
+          }
+        }
+
+        function clearBanners() {
+          els.errorMsg.textContent = '';
+          els.errorMsg.classList.add('hidden');
+          els.infoMsg.textContent = '';
+          els.infoMsg.classList.add('hidden');
+          hidePhoneOwnerVerifyBox();
+        }
+
+        function showError(msg, options) {
+          els.infoMsg.classList.add('hidden');
+          els.errorMsg.replaceChildren();
+          const msgSpan = document.createElement('span');
+          msgSpan.textContent = msg;
+          els.errorMsg.appendChild(msgSpan);
+
+          const registeredEmail = options && options.registeredEmail ? String(options.registeredEmail).trim() : '';
+          if (registeredEmail || (options && options.showSignInAction)) {
+            const actionWrap = document.createElement('span');
+            actionWrap.className = 'block mt-2';
+            const signInBtn = document.createElement('button');
+            signInBtn.type = 'button';
+            signInBtn.className =
+              'inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold rounded-md bg-white text-[#431067] border border-rose-300 hover:bg-sand transition-colors cursor-pointer';
+            signInBtn.textContent = registeredEmail
+              ? `Sign In with ${registeredEmail}`
+              : 'Go to Sign In';
+            signInBtn.addEventListener('click', () => {
+              switchTab('signin', { keepMessages: true });
+              if (registeredEmail) {
+                showInfo(`Please click "Sign in with Google" and choose ${registeredEmail}.`);
+              }
+              els.googleSigninBtn.focus();
+            });
+            actionWrap.appendChild(signInBtn);
+            els.errorMsg.appendChild(actionWrap);
+          }
+
+          els.errorMsg.classList.remove('hidden');
+        }
+
+        function showInfo(msg) {
+          els.errorMsg.classList.add('hidden');
+          els.infoMsg.textContent = msg;
+          els.infoMsg.classList.remove('hidden');
+        }
+
+        function switchTab(tab, options) {
+          state.activeTab = tab === 'register' ? 'register' : 'signin';
+          if (!options || !options.keepMessages) {
+            clearBanners();
+          }
+          const isSignIn = state.activeTab === 'signin';
+          els.panelSignIn.classList.toggle('hidden', !isSignIn);
+          els.panelRegister.classList.toggle('hidden', isSignIn);
+          els.tabSignIn.className = isSignIn
+            ? 'py-3 text-xs sm:text-sm font-semibold border-b-2 border-[#431067] text-[#431067] bg-white transition-colors cursor-pointer'
+            : 'py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-stone-600 hover:text-[#431067] transition-colors cursor-pointer';
+          els.tabRegister.className = !isSignIn
+            ? 'py-3 text-xs sm:text-sm font-semibold border-b-2 border-[#431067] text-[#431067] bg-white transition-colors cursor-pointer'
+            : 'py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-stone-600 hover:text-[#431067] transition-colors cursor-pointer';
+        }
+
+        function getRegistrationValidationError() {
+          const fullName = els.regFullName.value.trim();
+          const whatsappDigits = els.regWhatsapp.value.replace(/\D+/g, '');
+          const upiVal = (els.regSameUpi.checked ? els.regWhatsapp.value : els.regUpi.value).trim();
+          const recoveryPin = els.regRecoveryPin ? els.regRecoveryPin.value.trim() : '';
+
+          if (fullName.length < 2) {
+            return {
+              message: 'Please enter your full name (at least 2 characters) before signing up with Google.',
+              field: els.regFullName,
+            };
+          }
+          if (whatsappDigits.length < 10 || whatsappDigits.length > 15) {
+            return {
+              message: 'Please enter a valid 10-digit mobile number before signing up with Google.',
+              field: els.regWhatsapp,
+            };
+          }
+          if (upiVal.length < 5) {
+            return {
+              message: 'Please enter a valid UPI number or UPI ID before signing up with Google.',
+              field: els.regSameUpi.checked ? els.regWhatsapp : els.regUpi,
+            };
+          }
+          if (!/^\d{6}$/.test(recoveryPin)) {
+            return {
+              message: 'Please set a 6-digit numeric Account Recovery PIN before signing up with Google.',
+              field: els.regRecoveryPin,
+            };
+          }
+          return null;
+        }
+
+        function updateRegisterGoogleGate() {
+          const incomplete = Boolean(getRegistrationValidationError());
+          const disabled = incomplete || state.isSubmitting;
+          els.googleSignupBtn.disabled = disabled;
+          els.googleSignupBtn.setAttribute('aria-disabled', String(disabled));
+
+          if (state.pendingGoogle && state.pendingGoogle.email) {
+            els.googleSignupBtnLabel.textContent = state.isSubmitting
+              ? 'Creating Your Account...'
+              : 'Complete Registration with Google';
+            els.regGoogleGateHint.textContent = incomplete
+              ? 'Complete your Full Name, Mobile Number, UPI Number, and 6-digit Recovery PIN above to finish registration.'
+              : 'Google account verified. Click above to open My Account.';
+            els.regGoogleGateHint.className = incomplete
+              ? 'text-[11px] text-stone-500 text-center'
+              : 'text-[11px] text-emerald-700 font-medium text-center';
+          } else {
+            els.googleSignupBtnLabel.textContent = state.isSubmitting
+              ? 'Connecting Google...'
+              : 'Sign up with Google';
+            els.regGoogleGateHint.textContent = incomplete
+              ? 'Fill in your Full Name, Mobile Number, UPI Number, and 6-digit Recovery PIN above to enable Google Sign-Up.'
+              : 'Registration details complete. Click above to sign up with your Google account.';
+            els.regGoogleGateHint.className = incomplete
+              ? 'text-[11px] text-stone-500 text-center'
+              : 'text-[11px] text-emerald-700 font-medium text-center';
+          }
+        }
+
+        function syncPendingGoogleUi(profile) {
+          state.pendingGoogle = profile || null;
+          if (profile && profile.email) {
+            els.regGoogleCard.classList.remove('hidden');
+            els.regGoogleEmailLabel.textContent = profile.email;
+            const picUrl = typeof profile.picture === 'string' ? profile.picture.trim() : '';
+            if (/^https:\/\//i.test(picUrl)) {
+              els.regGoogleAvatar.src = picUrl;
+              els.regGoogleAvatar.classList.remove('hidden');
+            } else {
+              els.regGoogleAvatar.removeAttribute('src');
+              els.regGoogleAvatar.classList.add('hidden');
+            }
+            if (profile.name && !els.regFullName.value.trim()) {
+              els.regFullName.value = profile.name;
+            }
+          } else {
+            els.regGoogleCard.classList.add('hidden');
+          }
+          updateRegisterGoogleGate();
+        }
+
+        const CUST_BEARER_KEY = 'nc_cust_bearer_v1';
+        const CUST_PENDING_KEY = 'nc_cust_pending_google_v1';
+        const LOGIN_NEXT_KEY = 'nc_customer_login_next_v1';
+        const BAG_STORAGE_KEY = 'ananta_couture_bag_v1';
+        const PENDING_CHECKOUT_KEY = 'ananta_couture_pending_checkout_v1';
+        const BAG_SYNCED_CUSTOMER_KEY = 'nc_bag_synced_customer_v1';
+        const GUEST_BAG_DIRTY_KEY = 'nc_guest_bag_dirty_v1';
+        const ALLOWED_POST_LOGIN_PATHS = new Set([
+          '/',
+          '/place-order.html',
+          '/my-account.html',
+          '/my-orders.html',
+          '/search.html',
+          '/wishlist.html',
+          '/index.html',
+          '/category.html',
+          '/products.html',
+          '/product.html',
+          '/offer-zone.html',
+          '/new-arrivals.html',
+          '/best-sellers.html',
+          '/banner.html',
+          '/short.html',
+        ]);
+
+        function sanitizeNextTarget(raw) {
+          if (typeof raw !== 'string') return '';
+          const trimmed = raw.trim();
+          if (!trimmed || trimmed.includes('\\') || trimmed.startsWith('//')) return '';
+          try {
+            const parsed = new URL(trimmed, window.location.origin);
+            if (parsed.origin !== window.location.origin) return '';
+            if (!ALLOWED_POST_LOGIN_PATHS.has(parsed.pathname)) return '';
+            return `${parsed.pathname}${parsed.search}${parsed.hash || ''}`;
+          } catch (_) {
+            return '';
+          }
+        }
+
+        function resolvePostLoginTarget() {
+          const params = new URLSearchParams(window.location.search);
+          const fromParam = sanitizeNextTarget(params.get('next') || '');
+          if (fromParam) {
+            try {
+              sessionStorage.setItem(LOGIN_NEXT_KEY, fromParam);
+            } catch (_) {}
+            return fromParam;
+          }
+          try {
+            const stored = sanitizeNextTarget(sessionStorage.getItem(LOGIN_NEXT_KEY) || '');
+            if (stored) return stored;
+          } catch (_) {}
+          if (params.get('reason') === 'checkout') {
+            return '/place-order.html';
+          }
+          return '/my-account.html';
+        }
+
+        function consumePostLoginTarget() {
+          const target = resolvePostLoginTarget();
+          try {
+            sessionStorage.removeItem(LOGIN_NEXT_KEY);
+          } catch (_) {}
+          return target || '/my-account.html';
+        }
+
+        function readLocalGuestBag() {
+          try {
+            const raw = localStorage.getItem(BAG_STORAGE_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(parsed)) return [];
+            return parsed
+              .filter((it) => it && (it.productId || it.id) && Number(it.quantity) > 0)
+              .map((it) => ({
+                productId: String(it.productId || it.id).trim(),
+                size: String(it.size || 'Standard').trim() || 'Standard',
+                quantity: Math.min(50, Math.max(1, parseInt(it.quantity, 10) || 1)),
+              }));
+          } catch (_) {
+            return [];
+          }
+        }
+
+        async function syncCustomerBagBeforeRedirect(customerObj) {
+          const guestBag = readLocalGuestBag();
+          const prevSyncedCid = (() => {
+            try {
+              return String(localStorage.getItem(BAG_SYNCED_CUSTOMER_KEY) || '');
+            } catch (_) {
+              return '';
+            }
+          })();
+          const guestDirty = (() => {
+            try {
+              return localStorage.getItem(GUEST_BAG_DIRTY_KEY) === '1';
+            } catch (_) {
+              return false;
+            }
+          })();
+          const customerId = customerObj && customerObj.id ? String(customerObj.id) : '';
+          let finalBag = Array.isArray(customerObj && customerObj.bagItems) ? customerObj.bagItems : guestBag;
+
+          try {
+            if (guestBag.length > 0 && (guestDirty || !prevSyncedCid || prevSyncedCid !== customerId)) {
+              const mergeRes = await apiRequest('/api/customer/bag/merge', 'POST', { items: guestBag });
+              if (mergeRes && Array.isArray(mergeRes.bag)) {
+                finalBag = mergeRes.bag;
+              }
+            } else if (!Array.isArray(customerObj && customerObj.bagItems)) {
+              const bagRes = await apiRequest('/api/customer/bag', 'GET');
+              if (bagRes && Array.isArray(bagRes.bag)) {
+                finalBag = bagRes.bag;
+              }
+            }
+          } catch (_) {}
+
+          try {
+            localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(Array.isArray(finalBag) ? finalBag : []));
+            if (customerId) localStorage.setItem(BAG_SYNCED_CUSTOMER_KEY, customerId);
+            localStorage.removeItem(GUEST_BAG_DIRTY_KEY);
+            const rawPending = localStorage.getItem(PENDING_CHECKOUT_KEY);
+            if (rawPending) {
+              const parsedPending = JSON.parse(rawPending);
+              if (parsedPending && parsedPending.source === 'bag') {
+                parsedPending.items = Array.isArray(finalBag) ? finalBag : [];
+                localStorage.setItem(PENDING_CHECKOUT_KEY, JSON.stringify(parsedPending));
+              }
+            }
+          } catch (_) {}
+        }
+
+        async function completeLoginAndRedirect(customerObj) {
+          await syncCustomerBagBeforeRedirect(customerObj);
+          const nextTarget = consumePostLoginTarget();
+          window.location.replace(nextTarget);
+        }
+
+        function readCustToken(key) {
+          try {
+            return sessionStorage.getItem(key) || '';
+          } catch (_) {
+            return '';
+          }
+        }
+
+        function writeCustToken(key, val) {
+          try {
+            if (val) sessionStorage.setItem(key, val);
+            else sessionStorage.removeItem(key);
+          } catch (_) {}
+        }
+
+        async function apiRequest(url, method, body) {
+          const bearer = readCustToken(CUST_BEARER_KEY);
+          const pendingToken = readCustToken(CUST_PENDING_KEY);
+          const res = await fetch(url, {
+            method: method || 'GET',
+            credentials: 'include',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Requested-With': 'XMLHttpRequest',
+              ...(bearer ? { Authorization: `Bearer ${bearer}` } : {}),
+              ...(pendingToken ? { 'X-Customer-Pending-Google': pendingToken } : {}),
+            },
+            ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const err = new Error(data.error || 'Request failed');
+            err.code = data.code || '';
+            err.status = res.status;
+            err.registeredEmail = data.registeredEmail || '';
+            err.data = data;
+            throw err;
+          }
+          return data;
+        }
+
+        async function exchangePopupHandoff(handoffCode) {
+          if (!handoffCode) return null;
+          try {
+            const data = await apiRequest('/api/auth/exchange-handoff', 'POST', { handoffCode });
+            if (data && data.role === 'customer' && data.token) {
+              writeCustToken(CUST_BEARER_KEY, data.token);
+              writeCustToken(CUST_PENDING_KEY, '');
+            } else if (data && data.role === 'customer_pending' && data.pendingToken) {
+              writeCustToken(CUST_PENDING_KEY, data.pendingToken);
+            } else if (data && data.role === 'customer_owner_verify' && data.ownerVerifyToken) {
+              state.ownerVerifyToken = data.ownerVerifyToken;
+            }
+            return data;
+          } catch (_) {
+            return null;
+          }
+        }
+
+        async function createOAuthClientChallenge() {
+          if (!window.crypto || !window.crypto.getRandomValues || !window.crypto.subtle) {
+            return null;
+          }
+          const bytes = new Uint8Array(32);
+          window.crypto.getRandomValues(bytes);
+          const clientNonce = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+          const digest = await window.crypto.subtle.digest(
+            'SHA-256',
+            new TextEncoder().encode(clientNonce)
+          );
+          const challenge = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+          return { clientNonce, challenge };
+        }
+
+        function showCookieBlockedNotice(targetPath, label) {
+          els.infoMsg.classList.add('hidden');
+          els.errorMsg.textContent = '';
+          const msgSpan = document.createElement('span');
+          msgSpan.textContent =
+            'Google Sign-In succeeded, but your browser is blocking third-party cookies inside this preview frame. Allow third-party cookies or ';
+          const link = document.createElement('a');
+          link.href = targetPath;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = 'underline font-semibold text-[#431067]';
+          link.textContent = label;
+          els.errorMsg.appendChild(msgSpan);
+          els.errorMsg.appendChild(link);
+          els.errorMsg.classList.remove('hidden');
+        }
+
+        function closeRebindConfirmModal(options) {
+          if (state.isRebinding) return;
+          state.pendingRebind = null;
+          if (els.rebindModal) {
+            els.rebindModal.classList.add('hidden');
+          }
+          if (options && options.cancelled) {
+            showInfo('Account update cancelled. No existing data was changed.');
+          }
+        }
+
+        function openRebindConfirmModal(conflictData) {
+          if (!conflictData || !conflictData.rebindToken) return;
+          state.pendingRebind = conflictData;
+
+          const preview = conflictData.preview || {};
+          const conflict = conflictData.conflict || {};
+
+          let summaryText = conflictData.error || 'An existing account matches your details.';
+          if (conflict.distinctAccountCount > 1) {
+            summaryText =
+              'Your Google account and WhatsApp number match two separate existing accounts. Continuing will merge and map them to your new data.';
+          } else if (conflict.matchedByGoogle && conflict.matchedByPhone) {
+            summaryText = 'Your Google account and WhatsApp number match an existing registered account.';
+          }
+          els.rebindConflictSummary.textContent = summaryText;
+
+          els.rebindPreviewEmail.textContent = String(preview.googleEmail || '');
+          els.rebindPreviewName.textContent = String(preview.fullName || '');
+          els.rebindPreviewWhatsapp.textContent = String(preview.whatsappNumber || '');
+          els.rebindPreviewUpi.textContent = String(preview.upiNumber || '');
+
+          const avatarUrl = typeof preview.avatarUrl === 'string' ? preview.avatarUrl.trim() : '';
+          if (/^https:\/\//i.test(avatarUrl)) {
+            els.rebindPreviewAvatar.src = avatarUrl;
+            els.rebindPreviewAvatar.classList.remove('hidden');
+          } else {
+            els.rebindPreviewAvatar.removeAttribute('src');
+            els.rebindPreviewAvatar.classList.add('hidden');
+          }
+
+          els.rebindConfirmBtn.disabled = false;
+          els.rebindConfirmBtn.textContent = 'Continue with New Data';
+          els.rebindCancelBtn.disabled = false;
+          els.rebindModal.classList.remove('hidden');
+          els.rebindCancelBtn.focus();
+        }
+
+        async function confirmRebindAccount() {
+          if (!state.pendingRebind || !state.pendingRebind.rebindToken || state.isRebinding) return;
+          const rebindToken = state.pendingRebind.rebindToken;
+          state.isRebinding = true;
+          els.rebindConfirmBtn.disabled = true;
+          els.rebindCancelBtn.disabled = true;
+          els.rebindConfirmBtn.textContent = 'Updating Account...';
+
+          try {
+            const res = await apiRequest('/api/customer/auth/rebind', 'POST', { rebindToken });
+            if (res && res.token) {
+              writeCustToken(CUST_BEARER_KEY, res.token);
+            }
+            writeCustToken(CUST_PENDING_KEY, '');
+            state.ownerVerifyToken = '';
+            state.pendingRebind = null;
+            await completeLoginAndRedirect(res && res.customer ? res.customer : null);
+          } catch (err) {
+            state.isRebinding = false;
+            els.rebindConfirmBtn.disabled = false;
+            els.rebindCancelBtn.disabled = false;
+            els.rebindConfirmBtn.textContent = 'Continue with New Data';
+            closeRebindConfirmModal();
+            showError((err && err.message) || 'Could not rebind account. Please try again.');
+          }
+        }
+
+        async function submitRegistrationForm() {
+          clearBanners();
+          const validationError = getRegistrationValidationError();
+          if (validationError) {
+            showError(validationError.message);
+            validationError.field.focus();
+            updateRegisterGoogleGate();
+            return;
+          }
+
+          const fullName = els.regFullName.value.trim();
+          const whatsappNumber = els.regWhatsapp.value.trim();
+          const upiNumber = els.regSameUpi.checked ? whatsappNumber : els.regUpi.value.trim();
+          const recoveryPin = els.regRecoveryPin ? els.regRecoveryPin.value.trim() : '';
+          const usePendingGoogle = Boolean(state.pendingGoogle);
+
+          state.isSubmitting = true;
+          updateRegisterGoogleGate();
+          try {
+            const regRes = await apiRequest('/api/customer/auth/register', 'POST', {
+              fullName,
+              whatsappNumber,
+              upiNumber,
+              recoveryPin,
+              useBothForCheckout: true,
+              email: state.pendingGoogle && state.pendingGoogle.email ? state.pendingGoogle.email : '',
+              usePendingGoogle,
+              ...(state.ownerVerifyToken ? { ownerVerifyToken: state.ownerVerifyToken } : {}),
+            });
+            if (regRes && regRes.token) {
+              writeCustToken(CUST_BEARER_KEY, regRes.token);
+            }
+            writeCustToken(CUST_PENDING_KEY, '');
+            state.ownerVerifyToken = '';
+            await completeLoginAndRedirect(regRes && regRes.customer ? regRes.customer : null);
+          } catch (err) {
+            if (
+              err &&
+              err.status === 409 &&
+              err.data &&
+              err.data.requiresRebindConfirmation &&
+              err.data.rebindToken
+            ) {
+              openRebindConfirmModal(err.data);
+              return;
+            }
+            if (
+              err &&
+              err.status === 409 &&
+              err.code === 'PHONE_OWNERSHIP_VERIFICATION_REQUIRED' &&
+              err.data
+            ) {
+              showPhoneOwnerVerifyBox(err.data);
+              return;
+            }
+            if (err && err.code === 'PHONE_OWNER_MISMATCH') {
+              state.ownerVerifyToken = '';
+              showPhoneOwnerVerifyBox({
+                error: err.message,
+                requiresExistingGoogleVerification: true,
+              });
+              return;
+            }
+            showError(err.message || 'Could not register account.', {
+              registeredEmail: err && err.registeredEmail ? err.registeredEmail : '',
+              showSignInAction: Boolean(err && err.status === 409),
+            });
+          } finally {
+            state.isSubmitting = false;
+            updateRegisterGoogleGate();
+          }
+        }
+
+        async function launchGoogleOAuth(intent) {
+          clearBanners();
+          const popupWidth = 520;
+          const popupHeight = 640;
+          const left = Math.max(0, Math.round((window.screen.width - popupWidth) / 2));
+          const top = Math.max(0, Math.round((window.screen.height - popupHeight) / 2));
+          const popup = window.open(
+            '',
+            'neydhal_customer_google_oauth',
+            `width=${popupWidth},height=${popupHeight},left=${left},top=${top}`
+          );
+
+          if (!popup) {
+            showError('Please allow pop-ups in your browser to continue with Google Sign-In.');
+            return;
+          }
+
+          let authHandled = false;
+          let closedPoll = null;
+          let pendingChallenge = null;
+
+          const cleanup = () => {
+            window.removeEventListener('message', onMessage);
+            if (closedPoll) clearInterval(closedPoll);
+          };
+
+          const onMessage = async (event) => {
+            if (event.origin !== window.location.origin) return;
+            if (event.source !== popup) return;
+            const msg = event.data;
+            if (!msg || typeof msg !== 'object') return;
+
+            if (msg.type === 'OAUTH_CHALLENGE_REQUEST') {
+              if (
+                pendingChallenge &&
+                msg.state === pendingChallenge.state &&
+                pendingChallenge.clientNonce &&
+                pendingChallenge.challengeToken
+              ) {
+                try {
+                  popup.postMessage(
+                    {
+                      type: 'OAUTH_CHALLENGE_RESPONSE',
+                      state: pendingChallenge.state,
+                      clientNonce: pendingChallenge.clientNonce,
+                      challengeToken: pendingChallenge.challengeToken,
+                    },
+                    window.location.origin
+                  );
+                } catch (_) {}
+              }
+              return;
+            }
+
+            if (msg.type === 'OAUTH_AUTH_SUCCESS' && msg.role === 'customer') {
+              authHandled = true;
+              cleanup();
+              if (msg.handoffCode) {
+                await exchangePopupHandoff(msg.handoffCode);
+              }
+              try {
+                const status = await apiRequest('/api/customer/auth/status', 'GET');
+                if (status.authenticated) {
+                  await completeLoginAndRedirect(status.customer || null);
+                  return;
+                }
+              } catch (_) {}
+              const fallbackTarget = resolvePostLoginTarget();
+              const fallbackLabel = fallbackTarget.startsWith('/place-order.html')
+                ? 'open Place Order in a new tab'
+                : 'open My Account in a new tab';
+              showCookieBlockedNotice(fallbackTarget, fallbackLabel);
+              return;
+            }
+            if (msg.type === 'OAUTH_AUTH_NEEDS_REGISTER' && msg.role === 'customer') {
+              authHandled = true;
+              cleanup();
+              if (msg.handoffCode) {
+                await exchangePopupHandoff(msg.handoffCode);
+              }
+              switchTab('register', { keepMessages: true });
+              syncPendingGoogleUi(msg.profile || null);
+              showInfo('No customer account was found for that Google email. Please enter your WhatsApp and UPI numbers below to register.');
+              els.regWhatsapp.focus();
+              return;
+            }
+            if (msg.type === 'OAUTH_GOOGLE_PROFILE_READY' && msg.role === 'customer') {
+              authHandled = true;
+              cleanup();
+              if (msg.handoffCode) {
+                await exchangePopupHandoff(msg.handoffCode);
+              }
+              switchTab('register', { keepMessages: true });
+              syncPendingGoogleUi(msg.profile || null);
+              if (!getRegistrationValidationError()) {
+                await submitRegistrationForm();
+              } else {
+                showInfo('Google account verified. Please complete your Full Name, Mobile Number, and UPI Number to finish.');
+              }
+              return;
+            }
+            if (msg.type === 'OAUTH_OWNER_VERIFIED' && msg.role === 'customer') {
+              authHandled = true;
+              cleanup();
+              if (msg.handoffCode) {
+                await exchangePopupHandoff(msg.handoffCode);
+              }
+              switchTab('register', { keepMessages: true });
+              if (state.ownerVerifyToken && !getRegistrationValidationError()) {
+                await submitRegistrationForm();
+              } else {
+                showError('Could not complete Google ownership verification. Please try again.');
+              }
+              return;
+            }
+            if (msg.type === 'OAUTH_AUTH_ERROR') {
+              authHandled = true;
+              cleanup();
+              if (msg.alreadyRegistered) {
+                writeCustToken(CUST_PENDING_KEY, '');
+                syncPendingGoogleUi(null);
+              }
+              showError(msg.error || 'Google authentication failed.', {
+                registeredEmail: msg.registeredEmail || '',
+                showSignInAction: Boolean(msg.alreadyRegistered),
+              });
+            }
+          };
+
+          window.addEventListener('message', onMessage);
+
+          try {
+            const pair = await createOAuthClientChallenge().catch(() => null);
+            const urlEndpoint =
+              `/api/customer/auth/google/url?intent=${encodeURIComponent(intent)}` +
+              (pair ? `&challenge=${encodeURIComponent(pair.challenge)}` : '');
+            const data = await apiRequest(urlEndpoint, 'GET');
+            if (pair && data.state && data.challengeToken) {
+              pendingChallenge = {
+                state: data.state,
+                clientNonce: pair.clientNonce,
+                challengeToken: data.challengeToken,
+              };
+            }
+            popup.location.href = data.url;
+          } catch (err) {
+            cleanup();
+            try { popup.close(); } catch (_) {}
+            showError(err.message || 'Could not start Google Sign-In.');
+            return;
+          }
+
+          closedPoll = setInterval(async () => {
+            if (!popup.closed) return;
+            cleanup();
+            if (authHandled) return;
+            try {
+              const status = await apiRequest('/api/customer/auth/status', 'GET');
+              if (status.authenticated) {
+                await completeLoginAndRedirect(status.customer || null);
+              } else if (status.pendingGoogle) {
+                switchTab('register', { keepMessages: true });
+                syncPendingGoogleUi(status.pendingGoogle);
+                if (!getRegistrationValidationError()) {
+                  await submitRegistrationForm();
+                } else {
+                  showInfo('Google account verified. Please complete your Full Name, WhatsApp Number, and UPI Number to finish registration.');
+                }
+              }
+            } catch (_) {}
+          }, 500);
+        }
+
+        els.tabSignIn.addEventListener('click', () => switchTab('signin'));
+        els.tabRegister.addEventListener('click', () => switchTab('register'));
+        els.switchToRegisterLink.addEventListener('click', () => switchTab('register'));
+        els.switchToSigninLink.addEventListener('click', () => switchTab('signin'));
+
+        els.regSameUpi.addEventListener('change', () => {
+          if (els.regSameUpi.checked) {
+            els.regUpi.value = els.regWhatsapp.value.trim();
+            els.regUpi.readOnly = true;
+            els.regUpi.classList.add('bg-sand/60');
+          } else {
+            els.regUpi.readOnly = false;
+            els.regUpi.classList.remove('bg-sand/60');
+          }
+          updateRegisterGoogleGate();
+        });
+
+        els.regFullName.addEventListener('input', updateRegisterGoogleGate);
+
+        els.regWhatsapp.addEventListener('input', () => {
+          state.ownerVerifyToken = '';
+          hidePhoneOwnerVerifyBox();
+          if (els.regSameUpi.checked) {
+            els.regUpi.value = els.regWhatsapp.value.trim();
+          }
+          updateRegisterGoogleGate();
+        });
+
+        els.regUpi.addEventListener('input', updateRegisterGoogleGate);
+
+        els.regRecoveryPin?.addEventListener('input', () => {
+          const digits = els.regRecoveryPin.value.replace(/\D+/g, '').slice(0, 6);
+          if (els.regRecoveryPin.value !== digits) {
+            els.regRecoveryPin.value = digits;
+          }
+          updateRegisterGoogleGate();
+        });
+
+        els.regRecoveryPinToggle?.addEventListener('click', () => {
+          if (!els.regRecoveryPin || !els.regRecoveryPinToggle) return;
+          const isPwd = els.regRecoveryPin.type === 'password';
+          els.regRecoveryPin.type = isPwd ? 'text' : 'password';
+          els.regRecoveryPinToggle.textContent = isPwd ? 'Hide' : 'Show';
+        });
+
+        els.ownerRecoveryPinInput?.addEventListener('input', () => {
+          const digits = els.ownerRecoveryPinInput.value.replace(/\D+/g, '').slice(0, 6);
+          if (els.ownerRecoveryPinInput.value !== digits) {
+            els.ownerRecoveryPinInput.value = digits;
+          }
+        });
+
+        els.ownerOrderPincodeInput?.addEventListener('input', () => {
+          const digits = els.ownerOrderPincodeInput.value.replace(/\D+/g, '').slice(0, 6);
+          if (els.ownerOrderPincodeInput.value !== digits) {
+            els.ownerOrderPincodeInput.value = digits;
+          }
+        });
+
+        els.regGoogleClearBtn.addEventListener('click', async () => {
+          state.ownerVerifyToken = '';
+          writeCustToken(CUST_PENDING_KEY, '');
+          await apiRequest('/api/customer/auth/google-pending', 'DELETE').catch(() => {});
+          syncPendingGoogleUi(null);
+          clearBanners();
+        });
+
+        async function verifyPhoneOwnerViaRecovery(method) {
+          if (els.ownerVerifyInlineError) {
+            els.ownerVerifyInlineError.textContent = '';
+            els.ownerVerifyInlineError.classList.add('hidden');
+          }
+          const whatsappNumber = els.regWhatsapp.value.trim();
+          const payload = { method, whatsappNumber };
+          if (method === 'pin') {
+            const pin = els.ownerRecoveryPinInput ? els.ownerRecoveryPinInput.value.trim() : '';
+            if (!/^\d{6}$/.test(pin)) {
+              showOwnerInlineError('Please enter your 6-digit numeric Recovery PIN.');
+              els.ownerRecoveryPinInput?.focus();
+              return;
+            }
+            payload.recoveryPin = pin;
+          } else {
+            const orderNumber = els.ownerOrderNumberInput ? els.ownerOrderNumberInput.value.trim() : '';
+            const pincode = els.ownerOrderPincodeInput
+              ? els.ownerOrderPincodeInput.value.replace(/\D+/g, '')
+              : '';
+            if (orderNumber.length < 3) {
+              showOwnerInlineError('Please enter a past Order Number (e.g. NC-1001).');
+              els.ownerOrderNumberInput?.focus();
+              return;
+            }
+            if (pincode.length !== 6) {
+              showOwnerInlineError('Please enter the 6-digit Delivery Pincode used on that order.');
+              els.ownerOrderPincodeInput?.focus();
+              return;
+            }
+            payload.orderNumber = orderNumber;
+            payload.pincode = pincode;
+          }
+
+          const activeBtn = method === 'pin' ? els.ownerVerifyPinBtn : els.ownerVerifyOrderBtn;
+          const origLabel = activeBtn ? activeBtn.textContent : '';
+          if (activeBtn) {
+            activeBtn.disabled = true;
+            activeBtn.textContent = 'Verifying...';
+          }
+          try {
+            const resp = await apiRequest('/api/customer/auth/verify-phone-owner-recovery', 'POST', payload);
+            if (!resp || !resp.ownerVerifyToken) {
+              throw new Error('Could not complete ownership verification.');
+            }
+            state.ownerVerifyToken = resp.ownerVerifyToken;
+            await submitRegistrationForm();
+          } catch (err) {
+            showOwnerInlineError((err && err.message) || 'Verification failed. Please check and try again.');
+          } finally {
+            if (activeBtn) {
+              activeBtn.disabled = false;
+              activeBtn.textContent = origLabel;
+            }
+          }
+        }
+
+        els.ownerVerifyPinBtn?.addEventListener('click', () => verifyPhoneOwnerViaRecovery('pin'));
+        els.ownerVerifyOrderBtn?.addEventListener('click', () => verifyPhoneOwnerViaRecovery('order'));
+
+        els.verifyPhoneOwnerBtn?.addEventListener('click', async () => {
+          await launchGoogleOAuth('verify_owner');
+        });
+
+        els.phoneOwnerSigninBtn?.addEventListener('click', () => {
+          state.ownerVerifyToken = '';
+          switchTab('signin');
+          showInfo('Click "Sign in with Google" to access your existing account.');
+          els.googleSigninBtn.focus();
+        });
+
+        els.phoneOwnerChangeNumBtn?.addEventListener('click', () => {
+          state.ownerVerifyToken = '';
+          hidePhoneOwnerVerifyBox();
+          els.regWhatsapp.focus();
+          els.regWhatsapp.select();
+        });
+
+        els.registerForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          clearBanners();
+          const validationError = getRegistrationValidationError();
+          if (validationError) {
+            showError(validationError.message);
+            validationError.field.focus();
+            updateRegisterGoogleGate();
+            return;
+          }
+          if (state.pendingGoogle) {
+            await submitRegistrationForm();
+            return;
+          }
+          await launchGoogleOAuth('register');
+        });
+
+        els.googleSigninBtn.addEventListener('click', () => launchGoogleOAuth('login'));
+        els.rebindConfirmBtn.addEventListener('click', confirmRebindAccount);
+        els.rebindCancelBtn.addEventListener('click', () => closeRebindConfirmModal({ cancelled: true }));
+        els.rebindCloseBtn.addEventListener('click', () => closeRebindConfirmModal({ cancelled: true }));
+        els.rebindBackdrop.addEventListener('click', () => closeRebindConfirmModal({ cancelled: true }));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && els.rebindModal && !els.rebindModal.classList.contains('hidden')) {
+            closeRebindConfirmModal({ cancelled: true });
+          }
+        });
+
+        async function init() {
+          try {
+            const params = new URLSearchParams(window.location.search);
+            const postLoginTarget = resolvePostLoginTarget();
+            const isCheckoutRedirect =
+              params.get('reason') === 'checkout' || postLoginTarget.startsWith('/place-order.html');
+            if (isCheckoutRedirect && els.checkoutContextBanner && els.checkoutContextText) {
+              const guestBag = readLocalGuestBag();
+              const totalPieces = guestBag.reduce((sum, it) => sum + (Number(it.quantity) || 1), 0);
+              els.checkoutContextText.textContent =
+                totalPieces > 0
+                  ? `Sign in or create an account to continue placing your order. Your ${totalPieces} ${totalPieces === 1 ? 'item' : 'items'} in the bag will reflect in your account and you will return straight to checkout.`
+                  : 'Sign in or create an account to continue placing your order. Once signed in, you will be taken straight to the checkout page.';
+              els.checkoutContextBanner.classList.remove('hidden');
+            }
+
+            const initialTab = params.get('tab') === 'register' ? 'register' : 'signin';
+            switchTab(initialTab);
+            updateRegisterGoogleGate();
+
+            const oauthErrParam = params.get('oauthError');
+            const regEmailParam = params.get('registeredEmail') || '';
+            if (oauthErrParam) {
+              showError(oauthErrParam, {
+                registeredEmail: regEmailParam,
+                showSignInAction: Boolean(regEmailParam || oauthErrParam.includes('already registered')),
+              });
+            }
+
+            const status = await apiRequest('/api/customer/auth/status', 'GET');
+            if (status.authenticated) {
+              await completeLoginAndRedirect(status.customer || null);
+              return;
+            }
+            if (status.pendingGoogle && !oauthErrParam) {
+              switchTab('register', { keepMessages: true });
+              syncPendingGoogleUi(status.pendingGoogle);
+              showInfo('Google account verified. Please complete your registration details below.');
+            }
+          } catch (_) {}
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+      })();
+    </script>
+  </body>
+</html>
